@@ -1,0 +1,16 @@
+{
+  "meta.title": "Button",
+  "meta.description": "Base action control with variants, sizes, loading and block layout.",
+  "props.disabled": "Whether interaction is disabled.",
+  "props.loading": "Show a loading indicator and prevent duplicate clicks.",
+  "props.block": "Fill the parent width, useful on narrow forms.",
+  "props.type": "Native button type.",
+  "props.variant": "Visual hierarchy.",
+  "props.size": "Control height.",
+  "events.click": "Emitted on click; disabled or loading states do not emit.",
+  "slots.default": "Button label.",
+  "slots.icon": "Leading icon.",
+  "slots.icon-right": "Trailing icon.",
+  "examples.BasicDemo": "Basic usage",
+  "examples.SizesDemo": "Sizes and states"
+}
