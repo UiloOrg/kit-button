@@ -48,27 +48,27 @@ import { UButton } from '@uilo/kit-button';
 
 ### 属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `disabled?` | `boolean` | `false` | 是否禁用交互。 |
-| `loading?` | `boolean` | `false` | 展示加载指示并阻止重复点击。 |
-| `block?` | `boolean` | `false` | 是否占满父容器宽度，窄屏表单常用。 |
-| `type?` | `'button' | 'submit'` | `'button'` | 原生按钮类型。 |
-| `variant?` | `ButtonVariant` | `'secondary'` | 视觉层级。 |
-| `size?` | `ButtonSize` | `'md'` | 控件高度。 |
+| 属性        | 类型            | 默认值        | 说明                               |
+| ----------- | --------------- | ------------- | ---------------------------------- |
+| `disabled?` | `boolean`       | `false`       | 是否禁用交互。                     |
+| `loading?`  | `boolean`       | `false`       | 展示加载指示并阻止重复点击。       |
+| `block?`    | `boolean`       | `false`       | 是否占满父容器宽度，窄屏表单常用。 |
+| `type?`     | `'button'       | 'submit'`     | `'button'`                         | 原生按钮类型。 |
+| `variant?`  | `ButtonVariant` | `'secondary'` | 视觉层级。                         |
+| `size?`     | `ButtonSize`    | `'md'`        | 控件高度。                         |
 
 ### 事件
 
-| 事件 | 参数 | 说明 |
-| --- | --- | --- |
+| 事件    | 参数                  | 说明                               |
+| ------- | --------------------- | ---------------------------------- |
 | `click` | `[event: MouseEvent]` | 点击时触发；禁用或加载态下不触发。 |
 
 ### 插槽
 
-| 插槽 | 说明 |
-| --- | --- |
-| `default` | 按钮文本。 |
-| `icon` | 左侧图标。 |
+| 插槽         | 说明       |
+| ------------ | ---------- |
+| `default`    | 按钮文本。 |
+| `icon`       | 左侧图标。 |
 | `icon-right` | 右侧图标。 |
 
 ## 示例

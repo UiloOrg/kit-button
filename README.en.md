@@ -48,27 +48,27 @@ import { UButton } from '@uilo/kit-button';
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `disabled?` | `boolean` | `false` | Whether interaction is disabled. |
-| `loading?` | `boolean` | `false` | Show a loading indicator and prevent duplicate clicks. |
-| `block?` | `boolean` | `false` | Fill the parent width, useful on narrow forms. |
-| `type?` | `'button' | 'submit'` | `'button'` | Native button type. |
-| `variant?` | `ButtonVariant` | `'secondary'` | Visual hierarchy. |
-| `size?` | `ButtonSize` | `'md'` | Control height. |
+| Prop        | Type            | Default       | Description                                            |
+| ----------- | --------------- | ------------- | ------------------------------------------------------ |
+| `disabled?` | `boolean`       | `false`       | Whether interaction is disabled.                       |
+| `loading?`  | `boolean`       | `false`       | Show a loading indicator and prevent duplicate clicks. |
+| `block?`    | `boolean`       | `false`       | Fill the parent width, useful on narrow forms.         |
+| `type?`     | `'button'       | 'submit'`     | `'button'`                                             | Native button type. |
+| `variant?`  | `ButtonVariant` | `'secondary'` | Visual hierarchy.                                      |
+| `size?`     | `ButtonSize`    | `'md'`        | Control height.                                        |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
+| Event   | Payload               | Description                                               |
+| ------- | --------------------- | --------------------------------------------------------- |
 | `click` | `[event: MouseEvent]` | Emitted on click; disabled or loading states do not emit. |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
-| `default` | Button label. |
-| `icon` | Leading icon. |
+| Slot         | Description    |
+| ------------ | -------------- |
+| `default`    | Button label.  |
+| `icon`       | Leading icon.  |
 | `icon-right` | Trailing icon. |
 
 ## Examples
