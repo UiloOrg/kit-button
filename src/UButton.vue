@@ -55,8 +55,10 @@ const classes = computed(() => [
     :type="tag === 'button' ? type : undefined"
     :class="classes"
     :disabled="tag === 'button' ? disabled || loading : undefined"
-    :autofocus="autofocus || undefined"
-    :aria-busy="loading || undefined"
+    v-bind="{
+      ...(autofocus ? { autofocus: true } : {}),
+      ...(loading ? { 'aria-busy': 'true' } : {}),
+    }"
     @click="emit('click', $event)"
   >
     <span v-if="loading" class="u-button__loading" aria-hidden="true">
