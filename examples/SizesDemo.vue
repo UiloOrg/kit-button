@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { UButton } from '../src';
+import { UButton } from '@uilo/kit-button';
 </script>
 
 <template>

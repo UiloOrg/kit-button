@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { markRaw } from 'vue';
+import { h, markRaw } from 'vue';
 import { mount } from '@vue/test-utils';
 import UButton from '../src/UButton.vue';
 
@@ -53,7 +53,7 @@ describe('UButton', () => {
 
 describe('UButton data-driven props', () => {
   it('renders label, loading label and icon components', () => {
-    const Icon = markRaw({ template: '<svg class="test-icon" />' });
+    const Icon = markRaw({ render: () => h('svg', { class: 'test-icon' }) });
     const wrapper = mount(UButton, {
       props: { label: '保存', icon: Icon, iconRight: Icon },
     });
