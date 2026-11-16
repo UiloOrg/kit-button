@@ -12,5 +12,10 @@
   "slots.icon": "Leading icon.",
   "slots.icon-right": "Trailing icon.",
   "examples.BasicDemo": "Basic usage",
-  "examples.SizesDemo": "Sizes and states"
+  "examples.SizesDemo": "Sizes and states",
+  "props.label": "Button text when the default slot is omitted.",
+  "props.loadingLabel": "Text shown while loading; replaces label.",
+  "props.icon": "Left icon component.",
+  "props.iconRight": "Right icon component.",
+  "props.loadingIcon": "Loading icon component; defaults to the built-in spinner."
 }

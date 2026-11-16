@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { useComponentSize } from '@uilo/kit-config';
-import { computed } from 'vue';
+import { resolveSize, useUiloConfig } from '@uilo/kit-config';
+import { computed, inject } from 'vue';
+
+import { BUTTON_GROUP_KEY } from './group';
 
 import type { Emits, Props, Slots } from './button.types';
 
@@ -9,35 +11,68 @@ const props = withDefaults(defineProps<Props>(), {
   loading: false,
   block: false,
   type: 'button',
-  variant: 'secondary',
+  plain: false,
+  link: false,
+  text: false,
+  round: false,
+  circle: false,
+  dashed: false,
+  autofocus: false,
+  tag: 'button',
 });
 const emit = defineEmits<Emits>();
 
-const size = useComponentSize(props, ['sm', 'md', 'lg']);
+const config = useUiloConfig();
+const group = inject(BUTTON_GROUP_KEY, null);
+
+const size = computed(() =>
+  resolveSize(props.size ?? group?.size.value ?? config.value.size, ['sm', 'md', 'lg'] as const),
+);
+const variant = computed(() => props.variant ?? group?.variant.value ?? 'secondary');
 
 defineSlots<Slots>();
 
 const classes = computed(() => [
   'u-button',
-  `u-button--${props.variant}`,
+  `u-button--${variant.value}`,
   `u-button--${size.value}`,
-  { 'is-loading': props.loading, 'u-button--block': props.block },
+  {
+    'is-loading': props.loading,
+    'u-button--block': props.block,
+    'is-plain': props.plain,
+    'is-link': props.link,
+    'is-text': props.text,
+    'is-round': props.round,
+    'is-circle': props.circle,
+    'is-dashed': props.dashed,
+  },
 ]);
 </script>
 
 <template>
-  <button
-    :type="type"
+  <component
+    :is="tag"
+    :type="tag === 'button' ? type : undefined"
     :class="classes"
-    :disabled="disabled || loading"
+    :disabled="tag === 'button' ? disabled || loading : undefined"
+    :autofocus="autofocus || undefined"
     :aria-busy="loading || undefined"
     @click="emit('click', $event)"
   >
-    <span v-if="loading" class="u-button__spinner" aria-hidden="true" />
-    <span v-if="$slots.icon" class="u-button__icon"><slot name="icon" /></span>
-    <slot />
-    <span v-if="$slots['icon-right']" class="u-button__icon"><slot name="icon-right" /></span>
-  </button>
+    <span v-if="loading" class="u-button__loading" aria-hidden="true">
+      <slot name="loading">
+        <component :is="loadingIcon" v-if="loadingIcon" />
+        <span v-else class="u-button__spinner" />
+      </slot>
+    </span>
+    <span v-if="$slots.icon || icon" class="u-button__icon">
+      <slot name="icon"><component :is="icon" /></slot>
+    </span>
+    <slot>{{ loading && loadingLabel ? loadingLabel : label }}</slot>
+    <span v-if="$slots['icon-right'] || iconRight" class="u-button__icon">
+      <slot name="icon-right"><component :is="iconRight" /></slot>
+    </span>
+  </component>
 </template>
 
 <style scoped>
@@ -96,6 +131,8 @@ const classes = computed(() => [
 }
 
 .u-button--primary {
+  --uilo-button-accent: var(--uilo-color-action-primary);
+
   background-color: var(--uilo-color-action-primary);
   color: var(--uilo-color-action-primary-fg);
 }
@@ -109,6 +146,8 @@ const classes = computed(() => [
 }
 
 .u-button--secondary {
+  --uilo-button-accent: var(--uilo-color-text-primary);
+
   background-color: var(--uilo-color-bg-surface);
   border-color: var(--uilo-color-border-default);
   color: var(--uilo-color-text-primary);
@@ -123,6 +162,8 @@ const classes = computed(() => [
 }
 
 .u-button--ghost {
+  --uilo-button-accent: var(--uilo-color-text-secondary);
+
   background-color: transparent;
   color: var(--uilo-color-text-secondary);
 }
@@ -137,6 +178,8 @@ const classes = computed(() => [
 }
 
 .u-button--danger {
+  --uilo-button-accent: var(--uilo-color-state-danger);
+
   background-color: var(--uilo-color-state-danger);
   color: var(--uilo-color-text-inverse);
 }
@@ -147,6 +190,69 @@ const classes = computed(() => [
 
 .u-button--danger:active:where(:not(:disabled)) {
   background-color: var(--uilo-color-state-danger-fg);
+}
+
+.u-button.is-dashed {
+  border-style: dashed;
+}
+
+.u-button.is-round {
+  border-radius: var(--uilo-radius-full);
+}
+
+.u-button.is-circle {
+  padding: 0;
+  border-radius: var(--uilo-radius-full);
+}
+
+.u-button--sm.is-circle {
+  width: var(--uilo-control-height-sm);
+}
+
+.u-button--md.is-circle {
+  width: var(--uilo-control-height-md);
+}
+
+.u-button--lg.is-circle {
+  width: var(--uilo-control-height-lg);
+}
+
+.u-button.is-plain {
+  border-color: color-mix(in oklch, var(--uilo-button-accent) 35%, transparent);
+  background: color-mix(in oklch, var(--uilo-button-accent) 8%, var(--uilo-color-bg-surface));
+  color: var(--uilo-button-accent);
+}
+
+.u-button.is-plain:hover:where(:not(:disabled)) {
+  background: color-mix(in oklch, var(--uilo-button-accent) 14%, var(--uilo-color-bg-surface));
+}
+
+.u-button.is-link {
+  height: auto;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--uilo-button-accent);
+}
+
+.u-button.is-link:hover:where(:not(:disabled)) {
+  background: transparent;
+  text-decoration: underline;
+}
+
+.u-button.is-text {
+  border-color: transparent;
+  background: transparent;
+  color: var(--uilo-button-accent);
+}
+
+.u-button.is-text:hover:where(:not(:disabled)) {
+  background: var(--uilo-color-bg-accent);
+}
+
+.u-button__loading {
+  display: inline-flex;
+  align-items: center;
 }
 
 .u-button__spinner {
