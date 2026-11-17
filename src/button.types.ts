@@ -18,6 +18,10 @@ export interface Props {
    * @default false
    */
   loading?: boolean;
+  /** 加载指示尺寸。 */
+  loadingSize?: 'sm' | 'md' | 'lg';
+  /** 加载指示颜色；仅接受 `--uilo-*` token 变量。 */
+  loadingColor?: string;
   /**
    * 是否占满父容器宽度，窄屏表单常用。
    * @default false

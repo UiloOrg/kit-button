@@ -64,7 +64,12 @@ const classes = computed(() => [
     <span v-if="loading" class="u-button__loading" aria-hidden="true">
       <slot name="loading">
         <component :is="loadingIcon" v-if="loadingIcon" />
-        <span v-else class="u-button__spinner" />
+        <span
+          v-else
+          class="u-button__spinner"
+          :class="loadingSize ? `u-button__spinner--${loadingSize}` : undefined"
+          :style="loadingColor ? { borderTopColor: loadingColor } : undefined"
+        />
       </slot>
     </span>
     <span v-if="$slots.icon || icon" class="u-button__icon">

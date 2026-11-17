@@ -49,6 +49,15 @@ describe('UButton', () => {
     const reset = mount(UButton, { props: { type: 'reset' }, slots: { default: 'Reset' } });
     expect(reset.attributes('type')).toBe('reset');
   });
+
+  it('applies loading size and token color', () => {
+    const wrapper = mount(UButton, {
+      props: { loading: true, loadingSize: 'lg', loadingColor: 'var(--uilo-color-danger)' },
+    });
+    const spinner = wrapper.find('.u-button__spinner');
+    expect(spinner.classes()).toContain('u-button__spinner--lg');
+    expect(spinner.attributes('style')).toContain('--uilo-color-danger');
+  });
 });
 
 describe('UButton data-driven props', () => {
