@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { UIcon } from '@uilo/kit-icon';
+
 import { UButton } from '@uilo/kit-button';
 </script>
 
@@ -18,17 +20,7 @@ import { UButton } from '@uilo/kit-button';
       <UButton link>链接</UButton>
       <UButton text>文字</UButton>
       <UButton variant="primary" circle aria-label="搜索">
-        <template #icon>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5" />
-            <path
-              d="m10.5 10.5 3 3"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-            />
-          </svg>
-        </template>
+        <template #icon><UIcon name="search" /></template>
       </UButton>
     </div>
   </div>

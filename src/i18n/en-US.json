@@ -17,5 +17,6 @@
   "props.loadingLabel": "Text shown while loading; replaces label.",
   "props.icon": "Left icon component.",
   "props.iconRight": "Right icon component.",
-  "props.loadingIcon": "Loading icon component; defaults to the built-in spinner."
+  "props.loadingIcon": "Loading icon component; defaults to the built-in spinner.",
+  "examples.FeaturesDemo": "Icons and links"
 }

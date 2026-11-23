@@ -42,6 +42,7 @@ import { UButton } from '@uilo/kit-button';
 ## 示例
 
 - `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：FeaturesDemo
 - `ShapesDemo.vue`：形状与样式
 - `SizesDemo.vue`：尺寸与状态
 
