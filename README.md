@@ -1,22 +1,22 @@
-# UButton 按钮
+# UButton Button
 
-简体中文 | [English](https://github.com/UiloOrg/kit-button/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-button/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-触发动作的基础控件，支持变体、尺寸、加载态与块级布局。
+Base action control with variants, sizes, loading and block layout.
 
-- 分类：基础
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-button](https://github.com/UiloOrg/kit-button)
+- Category：Basic
+- Since：0.1.0
+- Repository：[UiloOrg/kit-button](https://github.com/UiloOrg/kit-button)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-button
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -26,20 +26,20 @@ import { UButton } from '@uilo/kit-button';
 <template>
   <div class="example-row">
     <section class="demo-item">
-      <h3 class="demo-item__title">主要按钮</h3>
-      <UButton variant="primary">保存</UButton>
+      <h3 class="demo-item__title">Primary button</h3>
+      <UButton variant="primary">Save</UButton>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">次级按钮</h3>
-      <UButton>取消</UButton>
+      <h3 class="demo-item__title">Secondary button</h3>
+      <UButton>Cancel</UButton>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">幽灵按钮</h3>
-      <UButton variant="ghost">稍后</UButton>
+      <h3 class="demo-item__title">Ghost button</h3>
+      <UButton variant="ghost">Later</UButton>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">危险按钮</h3>
-      <UButton variant="danger">删除</UButton>
+      <h3 class="demo-item__title">Danger button</h3>
+      <UButton variant="danger">Delete</UButton>
     </section>
   </div>
 </template>
@@ -68,57 +68,57 @@ import { UButton } from '@uilo/kit-button';
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：图标与链接
-- `ShapesDemo.vue`：形状与样式
-- `SizesDemo.vue`：尺寸与状态
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Icons and links
+- `ShapesDemo.en-US.vue`: Shapes and styles
+- `SizesDemo.en-US.vue`: Sizes and states
 
 ## API
 
-### 属性
+### Props
 
-| 属性            | 类型                              | 默认值        | 说明                                          |
-| --------------- | --------------------------------- | ------------- | --------------------------------------------- |
-| `disabled?`     | `boolean`                         | `false`       | 是否禁用交互。                                |
-| `loading?`      | `boolean`                         | `false`       | 展示加载指示并阻止重复点击。                  |
-| `loadingSize?`  | `'sm' \| 'md' \| 'lg'`            | `—`           | 加载指示尺寸。                                |
-| `loadingColor?` | `string`                          | `—`           | 加载指示颜色；仅接受 `--uilo-*` token 变量。  |
-| `block?`        | `boolean`                         | `false`       | 是否占满父容器宽度，窄屏表单常用。            |
-| `type?`         | `'button' \| 'submit' \| 'reset'` | `'button'`    | 原生按钮类型。                                |
-| `variant?`      | `ButtonVariant`                   | `'secondary'` | 视觉层级。                                    |
-| `size?`         | `ButtonSize`                      | `'md'`        | 控件高度。                                    |
-| `plain?`        | `boolean`                         | `false`       | 朴素按钮：浅背景、主题色文字与边框。          |
-| `link?`         | `boolean`                         | `false`       | 链接按钮：无背景与边框，仅主题色文字。        |
-| `text?`         | `boolean`                         | `false`       | 文字按钮：无背景与边框，悬停显示浅背景。      |
-| `round?`        | `boolean`                         | `false`       | 胶囊圆角。                                    |
-| `circle?`       | `boolean`                         | `false`       | 圆形图标按钮，常配合 icon 插槽与 aria-label。 |
-| `dashed?`       | `boolean`                         | `false`       | 虚线边框。                                    |
-| `autofocus?`    | `boolean`                         | `false`       | 原生 autofocus。                              |
-| `tag?`          | `string`                          | `'button'`    | 渲染标签，如 button、a、div。                 |
-| `label?`        | `string`                          | `—`           | 按钮文本；未传默认插槽时使用。                |
-| `loadingLabel?` | `string`                          | `—`           | 加载态文本；替代 `label` 展示。               |
-| `icon?`         | `Component`                       | `—`           | 左侧图标组件。                                |
-| `iconRight?`    | `Component`                       | `—`           | 右侧图标组件。                                |
-| `loadingIcon?`  | `Component`                       | `—`           | 加载图标组件；未传时使用内置 spinner。        |
+| Prop            | Type                              | Default       | Description                                                        |
+| --------------- | --------------------------------- | ------------- | ------------------------------------------------------------------ |
+| `disabled?`     | `boolean`                         | `false`       | Whether interaction is disabled.                                   |
+| `loading?`      | `boolean`                         | `false`       | Show a loading indicator and prevent duplicate clicks.             |
+| `loadingSize?`  | `'sm' \| 'md' \| 'lg'`            | `—`           | —                                                                  |
+| `loadingColor?` | `string`                          | `—`           | —                                                                  |
+| `block?`        | `boolean`                         | `false`       | Fill the parent width, useful on narrow forms.                     |
+| `type?`         | `'button' \| 'submit' \| 'reset'` | `'button'`    | Native button type.                                                |
+| `variant?`      | `ButtonVariant`                   | `'secondary'` | Visual hierarchy.                                                  |
+| `size?`         | `ButtonSize`                      | `'md'`        | Control height.                                                    |
+| `plain?`        | `boolean`                         | `false`       | Plain button with tinted background and accent text.               |
+| `link?`         | `boolean`                         | `false`       | Link-style button without background or border.                    |
+| `text?`         | `boolean`                         | `false`       | Text-style button with a subtle hover background.                  |
+| `round?`        | `boolean`                         | `false`       | Fully rounded corners.                                             |
+| `circle?`       | `boolean`                         | `false`       | Circular icon-only button; pair with the icon slot and aria-label. |
+| `dashed?`       | `boolean`                         | `false`       | Dashed border.                                                     |
+| `autofocus?`    | `boolean`                         | `false`       | Native autofocus attribute.                                        |
+| `tag?`          | `string`                          | `'button'`    | Rendered element tag.                                              |
+| `label?`        | `string`                          | `—`           | Button text when the default slot is omitted.                      |
+| `loadingLabel?` | `string`                          | `—`           | Text shown while loading; replaces label.                          |
+| `icon?`         | `Component`                       | `—`           | Left icon component.                                               |
+| `iconRight?`    | `Component`                       | `—`           | Right icon component.                                              |
+| `loadingIcon?`  | `Component`                       | `—`           | Loading icon component; defaults to the built-in spinner.          |
 
-### 事件
+### Events
 
-| 事件    | 参数                  | 说明                               |
-| ------- | --------------------- | ---------------------------------- |
-| `click` | `[event: MouseEvent]` | 点击时触发；禁用或加载态下不触发。 |
+| Event   | Payload               | Description                                               |
+| ------- | --------------------- | --------------------------------------------------------- |
+| `click` | `[event: MouseEvent]` | Emitted on click; disabled or loading states do not emit. |
 
-### 插槽
+### Slots
 
-| 插槽         | 参数 | 说明                                   |
-| ------------ | ---- | -------------------------------------- |
-| `default`    | —    | 按钮文本。                             |
-| `icon`       | —    | 左侧图标。                             |
-| `icon-right` | —    | 右侧图标。                             |
-| `loading`    | —    | 自定义加载指示，默认使用内置 spinner。 |
+| Slot         | Payload | Description    |
+| ------------ | ------- | -------------- |
+| `default`    | —       | Button label.  |
+| `icon`       | —       | Leading icon.  |
+| `icon-right` | —       | Trailing icon. |
+| `loading`    | —       | —              |
 
-### 类型定义
+### Type definitions
 
 #### `ButtonVariant`
 
