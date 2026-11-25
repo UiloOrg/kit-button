@@ -1,3 +1,5 @@
 {
+  "meta.title": "按钮",
+  "meta.description": "触发动作的基础控件，支持变体、尺寸、加载态与块级布局。",
   "examples.FeaturesDemo": "图标与链接"
 }
