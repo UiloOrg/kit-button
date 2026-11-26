@@ -18,5 +18,6 @@
   "props.icon": "Left icon component.",
   "props.iconRight": "Right icon component.",
   "props.loadingIcon": "Loading icon component; defaults to the built-in spinner.",
-  "examples.FeaturesDemo": "Icons and links"
+  "examples.FeaturesDemo": "Icons and links",
+  "examples.ShapesDemo": "Shapes and styles"
 }
