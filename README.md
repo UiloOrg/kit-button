@@ -9,6 +9,7 @@ Base action control with variants, sizes, loading and block layout.
 - Category：Basic
 - Since：0.1.0
 - Repository：[UiloOrg/kit-button](https://github.com/UiloOrg/kit-button)
+- Documentation：[uilo.dev/components/button](https://uilo.dev/components/button)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-button
 ```
 
 ## Usage
+
+```ts
+import { UButton } from '@uilo/kit-button';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -68,12 +77,178 @@ import { UButton } from '@uilo/kit-button';
 </style>
 ```
 
-## Examples
+### Icons and links
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Icons and links
-- `ShapesDemo.en-US.vue`: Shapes and styles
-- `SizesDemo.en-US.vue`: Sizes and states
+```vue
+<script setup lang="ts">
+import { UIconChevronDown, UIconRefresh, UIconSearch } from '@uilo/kit-icon';
+
+import { UButton } from '@uilo/kit-button';
+
+const submit = (): void => undefined;
+</script>
+
+<template>
+  <form class="button-features" @submit.prevent="submit">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Icon button</h3>
+      <UButton
+        type="submit"
+        label="Save"
+        loading
+        loading-label="Submitting"
+        loading-size="sm"
+        loading-color="var(--uilo-color-text-inverse)"
+        :icon="UIconSearch"
+        :icon-right="UIconChevronDown"
+        :loading-icon="UIconRefresh"
+      />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Link button</h3>
+      <UButton tag="a" href="#features">Link button</UButton>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Secondary button</h3>
+      <UButton autofocus variant="secondary">Autofocus</UButton>
+    </section>
+  </form>
+</template>
+
+<style scoped>
+.button-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### Shapes and styles
+
+```vue
+<script setup lang="ts">
+import { UIcon } from '@uilo/kit-icon';
+
+import { UButton } from '@uilo/kit-button';
+</script>
+
+<template>
+  <div class="example-stack">
+    <div class="example-row">
+      <UButton plain>Plain</UButton>
+      <UButton variant="primary" plain>Primary</UButton>
+      <UButton variant="danger" plain>Danger</UButton>
+    </div>
+    <div class="example-row">
+      <UButton round>Round</UButton>
+      <UButton variant="primary" round>Primary</UButton>
+      <UButton dashed>Dashed</UButton>
+    </div>
+    <div class="example-row">
+      <UButton link>Link</UButton>
+      <UButton text>Text</UButton>
+      <UButton variant="primary" circle aria-label="Search">
+        <template #icon><UIcon name="search" /></template>
+      </UButton>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--uilo-space-3);
+}
+
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+</style>
+```
+
+### Sizes and states
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+</script>
+
+<template>
+  <div class="example-column">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Sizes</h3>
+      <div class="example-row">
+        <UButton size="sm">Small</UButton>
+        <UButton size="md">Medium</UButton>
+        <UButton size="lg">Large</UButton>
+      </div>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Loading</h3>
+      <UButton loading>Processing</UButton>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Disabled</h3>
+      <UButton disabled>Unavailable</UButton>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Block</h3>
+      <UButton block>Block button</UButton>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-column {
+  display: grid;
+  gap: var(--uilo-space-3);
+  max-width: 360px;
+}
+
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-2);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
 
 ## API
 
@@ -122,7 +297,7 @@ import { UButton } from '@uilo/kit-button';
 
 #### `ButtonVariant`
 
-按钮视觉层级。primary 只用于页面主操作，danger 只用于破坏性操作。
+Button visual hierarchy. Use `primary` only for the main page action and `danger` only for destructive actions.
 
 ```ts
 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -130,7 +305,7 @@ import { UButton } from '@uilo/kit-button';
 
 #### `ButtonSize`
 
-控件密度，对应 28 / 32 / 36px 高度。
+Control density, corresponding to 28 / 32 / 36px heights.
 
 ```ts
 'sm' | 'md' | 'lg';

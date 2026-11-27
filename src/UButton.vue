@@ -1,8 +1,14 @@
 <script lang="ts">
-/** 按钮视觉层级。primary 只用于页面主操作，danger 只用于破坏性操作。 */
+/**
+ * 按钮视觉层级。primary 只用于页面主操作，danger 只用于破坏性操作。
+ * @en Button visual hierarchy. Use `primary` only for the main page action and `danger` only for destructive actions.
+ */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
-/** 控件密度，对应 28 / 32 / 36px 高度。 */
+/**
+ * 控件密度，对应 28 / 32 / 36px 高度。
+ * @en Control density, corresponding to 28 / 32 / 36px heights.
+ */
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 import type { Component } from 'vue';

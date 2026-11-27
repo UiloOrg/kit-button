@@ -9,6 +9,7 @@
 - 分类：基础
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-button](https://github.com/UiloOrg/kit-button)
+- 文档：[uilo.dev/zh-CN/components/button](https://uilo.dev/zh-CN/components/button)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-button
 ```
 
 ## 使用
+
+```ts
+import { UButton } from '@uilo/kit-button';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -68,12 +77,178 @@ import { UButton } from '@uilo/kit-button';
 </style>
 ```
 
-## 示例
+### 图标与链接
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：图标与链接
-- `ShapesDemo.vue`：形状与样式
-- `SizesDemo.vue`：尺寸与状态
+```vue
+<script setup lang="ts">
+import { UIconChevronDown, UIconRefresh, UIconSearch } from '@uilo/kit-icon';
+
+import { UButton } from '@uilo/kit-button';
+
+const submit = (): void => undefined;
+</script>
+
+<template>
+  <form class="button-features" @submit.prevent="submit">
+    <section class="demo-item">
+      <h3 class="demo-item__title">图标按钮</h3>
+      <UButton
+        type="submit"
+        label="保存"
+        loading
+        loading-label="提交中"
+        loading-size="sm"
+        loading-color="var(--uilo-color-text-inverse)"
+        :icon="UIconSearch"
+        :icon-right="UIconChevronDown"
+        :loading-icon="UIconRefresh"
+      />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">链接样式</h3>
+      <UButton tag="a" href="#features">链接按钮</UButton>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">次级按钮</h3>
+      <UButton autofocus variant="secondary">自动聚焦</UButton>
+    </section>
+  </form>
+</template>
+
+<style scoped>
+.button-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### 形状与样式
+
+```vue
+<script setup lang="ts">
+import { UIcon } from '@uilo/kit-icon';
+
+import { UButton } from '@uilo/kit-button';
+</script>
+
+<template>
+  <div class="example-stack">
+    <div class="example-row">
+      <UButton plain>朴素</UButton>
+      <UButton variant="primary" plain>主要</UButton>
+      <UButton variant="danger" plain>危险</UButton>
+    </div>
+    <div class="example-row">
+      <UButton round>圆角</UButton>
+      <UButton variant="primary" round>主要</UButton>
+      <UButton dashed>虚线</UButton>
+    </div>
+    <div class="example-row">
+      <UButton link>链接</UButton>
+      <UButton text>文字</UButton>
+      <UButton variant="primary" circle aria-label="搜索">
+        <template #icon><UIcon name="search" /></template>
+      </UButton>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--uilo-space-3);
+}
+
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+</style>
+```
+
+### 尺寸与状态
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+</script>
+
+<template>
+  <div class="example-column">
+    <section class="demo-item">
+      <h3 class="demo-item__title">尺寸</h3>
+      <div class="example-row">
+        <UButton size="sm">小号</UButton>
+        <UButton size="md">中号</UButton>
+        <UButton size="lg">大号</UButton>
+      </div>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">加载状态</h3>
+      <UButton loading>处理中</UButton>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">禁用状态</h3>
+      <UButton disabled>不可用</UButton>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">块级按钮</h3>
+      <UButton block>块级按钮</UButton>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-column {
+  display: grid;
+  gap: var(--uilo-space-3);
+  max-width: 360px;
+}
+
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-2);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
 
 ## API
 
