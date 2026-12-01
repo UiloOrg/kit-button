@@ -80,3 +80,59 @@ describe('UButton data-driven props', () => {
     expect(wrapper.text()).toBe('插槽');
   });
 });
+
+describe('UButton disabled and loading guard', () => {
+  it('blocks clicks when disabled', async () => {
+    const wrapper = mount(UButton, { props: { disabled: true }, slots: { default: '保存' } });
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toBeUndefined();
+  });
+
+  it('blocks clicks while loading', async () => {
+    const wrapper = mount(UButton, { props: { loading: true }, slots: { default: '保存' } });
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toBeUndefined();
+  });
+
+  it('marks custom tags disabled and removes them from tab order', () => {
+    const wrapper = mount(UButton, {
+      props: { tag: 'a', disabled: true },
+      attrs: { href: '/docs' },
+      slots: { default: '打开' },
+    });
+    expect(wrapper.classes()).toContain('is-disabled');
+    expect(wrapper.attributes('aria-disabled')).toBe('true');
+    expect(wrapper.attributes('tabindex')).toBe('-1');
+    expect(wrapper.attributes('disabled')).toBeUndefined();
+  });
+
+  it('marks custom tags loading and disabled', () => {
+    const wrapper = mount(UButton, {
+      props: { tag: 'a', loading: true },
+      attrs: { href: '/docs' },
+      slots: { default: '打开' },
+    });
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['is-loading', 'is-disabled']));
+    expect(wrapper.attributes('aria-busy')).toBe('true');
+    expect(wrapper.attributes('aria-disabled')).toBe('true');
+    expect(wrapper.attributes('tabindex')).toBe('-1');
+  });
+
+  it('prevents default and propagation on disabled custom tags', async () => {
+    const wrapper = mount(UButton, {
+      props: { tag: 'a', disabled: true },
+      attrs: { href: '/docs' },
+      slots: { default: '打开' },
+    });
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    wrapper.element.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(wrapper.emitted('click')).toBeUndefined();
+  });
+
+  it('emits click for enabled buttons', async () => {
+    const wrapper = mount(UButton, { slots: { default: '保存' } });
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toHaveLength(1);
+  });
+});

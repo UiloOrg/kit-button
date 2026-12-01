@@ -109,6 +109,10 @@ const submit = (): void => undefined;
       <UButton tag="a" href="#features">链接按钮</UButton>
     </section>
     <section class="demo-item">
+      <h3 class="demo-item__title">禁用链接</h3>
+      <UButton tag="a" href="#features" disabled>禁用链接</UButton>
+    </section>
+    <section class="demo-item">
       <h3 class="demo-item__title">次级按钮</h3>
       <UButton autofocus variant="secondary">自动聚焦</UButton>
     </section>

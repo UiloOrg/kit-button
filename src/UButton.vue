@@ -157,6 +157,7 @@ const size = computed(() =>
   resolveSize(props.size ?? group?.size.value ?? config.value.size, ['sm', 'md', 'lg'] as const),
 );
 const variant = computed(() => props.variant ?? group?.variant.value ?? 'secondary');
+const isDisabled = computed(() => props.disabled || props.loading);
 
 defineSlots<Slots>();
 
@@ -166,6 +167,7 @@ const classes = computed(() => [
   `u-button--${size.value}`,
   {
     'is-loading': props.loading,
+    'is-disabled': isDisabled.value,
     'u-button--block': props.block,
     'is-plain': props.plain,
     'is-link': props.link,
@@ -175,6 +177,15 @@ const classes = computed(() => [
     'is-dashed': props.dashed,
   },
 ]);
+
+const handleClick = (event: MouseEvent): void => {
+  if (isDisabled.value) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+  emit('click', event);
+};
 </script>
 
 <template>
@@ -182,12 +193,13 @@ const classes = computed(() => [
     :is="tag"
     :type="tag === 'button' ? type : undefined"
     :class="classes"
-    :disabled="tag === 'button' ? disabled || loading : undefined"
+    :disabled="tag === 'button' ? isDisabled : undefined"
     v-bind="{
       ...(autofocus ? { autofocus: true } : {}),
       ...(loading ? { 'aria-busy': 'true' } : {}),
+      ...(tag !== 'button' && isDisabled ? { 'aria-disabled': 'true', tabindex: -1 } : {}),
     }"
-    @click="emit('click', $event)"
+    @click="handleClick"
   >
     <span v-if="loading" class="u-button__loading" aria-hidden="true">
       <slot name="loading">
@@ -236,9 +248,11 @@ const classes = computed(() => [
   outline-offset: var(--uilo-focus-ring-offset);
 }
 
-.u-button:disabled {
+.u-button:disabled,
+.u-button.is-disabled {
   cursor: not-allowed;
   opacity: 0.5;
+  pointer-events: none;
 }
 
 .u-button--block {

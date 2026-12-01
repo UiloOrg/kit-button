@@ -109,6 +109,10 @@ const submit = (): void => undefined;
       <UButton tag="a" href="#features">Link button</UButton>
     </section>
     <section class="demo-item">
+      <h3 class="demo-item__title">Disabled link</h3>
+      <UButton tag="a" href="#features" disabled>Disabled link</UButton>
+    </section>
+    <section class="demo-item">
       <h3 class="demo-item__title">Secondary button</h3>
       <UButton autofocus variant="secondary">Autofocus</UButton>
     </section>
@@ -254,29 +258,29 @@ import { UButton } from '@uilo/kit-button';
 
 ### Props
 
-| Prop            | Type                              | Default       | Description                                                        |
-| --------------- | --------------------------------- | ------------- | ------------------------------------------------------------------ |
-| `disabled?`     | `boolean`                         | `false`       | Whether interaction is disabled.                                   |
-| `loading?`      | `boolean`                         | `false`       | Show a loading indicator and prevent duplicate clicks.             |
-| `loadingSize?`  | `'sm' \| 'md' \| 'lg'`            | `—`           | —                                                                  |
-| `loadingColor?` | `string`                          | `—`           | —                                                                  |
-| `block?`        | `boolean`                         | `false`       | Fill the parent width, useful on narrow forms.                     |
-| `type?`         | `'button' \| 'submit' \| 'reset'` | `'button'`    | Native button type.                                                |
-| `variant?`      | `ButtonVariant`                   | `'secondary'` | Visual hierarchy.                                                  |
-| `size?`         | `ButtonSize`                      | `'md'`        | Control height.                                                    |
-| `plain?`        | `boolean`                         | `false`       | Plain button with tinted background and accent text.               |
-| `link?`         | `boolean`                         | `false`       | Link-style button without background or border.                    |
-| `text?`         | `boolean`                         | `false`       | Text-style button with a subtle hover background.                  |
-| `round?`        | `boolean`                         | `false`       | Fully rounded corners.                                             |
-| `circle?`       | `boolean`                         | `false`       | Circular icon-only button; pair with the icon slot and aria-label. |
-| `dashed?`       | `boolean`                         | `false`       | Dashed border.                                                     |
-| `autofocus?`    | `boolean`                         | `false`       | Native autofocus attribute.                                        |
-| `tag?`          | `string`                          | `'button'`    | Rendered element tag.                                              |
-| `label?`        | `string`                          | `—`           | Button text when the default slot is omitted.                      |
-| `loadingLabel?` | `string`                          | `—`           | Text shown while loading; replaces label.                          |
-| `icon?`         | `Component`                       | `—`           | Left icon component.                                               |
-| `iconRight?`    | `Component`                       | `—`           | Right icon component.                                              |
-| `loadingIcon?`  | `Component`                       | `—`           | Loading icon component; defaults to the built-in spinner.          |
+| Prop            | Type                              | Default       | Description                                                            |
+| --------------- | --------------------------------- | ------------- | ---------------------------------------------------------------------- |
+| `disabled?`     | `boolean`                         | `false`       | Whether interaction is disabled.                                       |
+| `loading?`      | `boolean`                         | `false`       | Show a loading indicator and prevent duplicate clicks.                 |
+| `loadingSize?`  | `'sm' \| 'md' \| 'lg'`            | `—`           | Loading indicator size.                                                |
+| `loadingColor?` | `string`                          | `—`           | Loading indicator color; only `--uilo-*` token variables are accepted. |
+| `block?`        | `boolean`                         | `false`       | Fill the parent width, useful on narrow forms.                         |
+| `type?`         | `'button' \| 'submit' \| 'reset'` | `'button'`    | Native button type.                                                    |
+| `variant?`      | `ButtonVariant`                   | `'secondary'` | Visual hierarchy.                                                      |
+| `size?`         | `ButtonSize`                      | `'md'`        | Control height.                                                        |
+| `plain?`        | `boolean`                         | `false`       | Plain button with tinted background and accent text.                   |
+| `link?`         | `boolean`                         | `false`       | Link-style button without background or border.                        |
+| `text?`         | `boolean`                         | `false`       | Text-style button with a subtle hover background.                      |
+| `round?`        | `boolean`                         | `false`       | Fully rounded corners.                                                 |
+| `circle?`       | `boolean`                         | `false`       | Circular icon-only button; pair with the icon slot and aria-label.     |
+| `dashed?`       | `boolean`                         | `false`       | Dashed border.                                                         |
+| `autofocus?`    | `boolean`                         | `false`       | Native autofocus attribute.                                            |
+| `tag?`          | `string`                          | `'button'`    | Rendered element tag.                                                  |
+| `label?`        | `string`                          | `—`           | Button text when the default slot is omitted.                          |
+| `loadingLabel?` | `string`                          | `—`           | Text shown while loading; replaces label.                              |
+| `icon?`         | `Component`                       | `—`           | Left icon component.                                                   |
+| `iconRight?`    | `Component`                       | `—`           | Right icon component.                                                  |
+| `loadingIcon?`  | `Component`                       | `—`           | Loading icon component; defaults to the built-in spinner.              |
 
 ### Events
 
@@ -286,12 +290,12 @@ import { UButton } from '@uilo/kit-button';
 
 ### Slots
 
-| Slot         | Payload | Description    |
-| ------------ | ------- | -------------- |
-| `default`    | —       | Button label.  |
-| `icon`       | —       | Leading icon.  |
-| `icon-right` | —       | Trailing icon. |
-| `loading`    | —       | —              |
+| Slot         | Payload | Description                                                 |
+| ------------ | ------- | ----------------------------------------------------------- |
+| `default`    | —       | Button label.                                               |
+| `icon`       | —       | Leading icon.                                               |
+| `icon-right` | —       | Trailing icon.                                              |
+| `loading`    | —       | Custom loading indicator; defaults to the built-in spinner. |
 
 ### Type definitions
 
