@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { h, markRaw } from 'vue';
 import { mount } from '@vue/test-utils';
+
+import { UiloConfigProvider, type UiloConfig } from '@uilo/kit-config';
+
 import UButton from '../src/UButton.vue';
 
 describe('UButton', () => {
@@ -57,6 +60,68 @@ describe('UButton', () => {
     const spinner = wrapper.find('.u-button__spinner');
     expect(spinner.classes()).toContain('u-button__spinner--lg');
     expect(spinner.attributes('style')).toContain('--uilo-color-danger');
+  });
+});
+
+describe('UButton 全局默认配置', () => {
+  const mountWithConfig = (config: Partial<UiloConfig>, props: Record<string, unknown> = {}) =>
+    mount(UiloConfigProvider, {
+      props: { config },
+      slots: {
+        default: () =>
+          h(UButton, props, {
+            default: () => '按钮',
+          }),
+      },
+    }).findComponent(UButton);
+
+  it('componentsDefault.UButton.props 覆盖内置默认值', () => {
+    const button = mountWithConfig({
+      componentsDefault: {
+        UButton: { props: { variant: 'primary', size: 'lg', block: true } },
+      },
+    });
+    expect(button.classes()).toEqual(
+      expect.arrayContaining(['u-button--primary', 'u-button--lg', 'u-button--block']),
+    );
+  });
+
+  it('父级显式 props 优先于 componentsDefault', () => {
+    const button = mountWithConfig(
+      {
+        componentsDefault: {
+          UButton: { props: { variant: 'danger', block: true } },
+        },
+      },
+      { variant: 'ghost', block: false },
+    );
+    expect(button.classes()).toContain('u-button--ghost');
+    expect(button.classes()).not.toContain('u-button--block');
+  });
+
+  it('未设置组件默认尺寸时回退全局 size', () => {
+    const button = mountWithConfig({ size: 'sm', componentsDefault: {} });
+    expect(button.classes()).toContain('u-button--sm');
+  });
+
+  it('默认事件处理器与默认插槽生效，用户监听器继续执行', async () => {
+    const globalClick = vi.fn();
+    const userClick = vi.fn();
+    const wrapper = mount(UiloConfigProvider, {
+      props: {
+        config: {
+          componentsDefault: {
+            UButton: { events: { click: globalClick }, slots: { default: () => '默认文案' } },
+          },
+        },
+      },
+      slots: { default: () => h(UButton, { onClick: userClick }) },
+    });
+    const button = wrapper.findComponent(UButton);
+    expect(wrapper.text()).toBe('默认文案');
+    await button.trigger('click');
+    expect(globalClick).toHaveBeenCalledTimes(1);
+    expect(userClick).toHaveBeenCalledTimes(1);
   });
 });
 

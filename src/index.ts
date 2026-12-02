@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UButton } from './UButton.vue';
 export type {
   Props as ButtonProps,

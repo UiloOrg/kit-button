@@ -129,12 +129,18 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { resolveSize, useUiloConfig } from '@uilo/kit-config';
+import {
+  resolveSize,
+  useComponentEvents,
+  useComponentProps,
+  useComponentSlots,
+  useUiloConfig,
+} from '@uilo/kit-config';
 import { computed, inject } from 'vue';
 
 import { BUTTON_GROUP_KEY } from './group';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   disabled: false,
   loading: false,
   block: false,
@@ -149,22 +155,24 @@ const props = withDefaults(defineProps<Props>(), {
   tag: 'button',
 });
 const emit = defineEmits<Emits>();
-
+const props = useComponentProps('UButton', rawProps);
 const config = useUiloConfig();
+const eventDefaults = useComponentEvents('UButton');
+const slotDefaults = useComponentSlots('UButton');
 const group = inject(BUTTON_GROUP_KEY, null);
 
-const size = computed(() =>
+const resolvedSize = computed(() =>
   resolveSize(props.size ?? group?.size.value ?? config.value.size, ['sm', 'md', 'lg'] as const),
 );
-const variant = computed(() => props.variant ?? group?.variant.value ?? 'secondary');
+const resolvedVariant = computed(() => props.variant ?? group?.variant.value ?? 'secondary');
 const isDisabled = computed(() => props.disabled || props.loading);
 
 defineSlots<Slots>();
 
 const classes = computed(() => [
   'u-button',
-  `u-button--${variant.value}`,
-  `u-button--${size.value}`,
+  `u-button--${resolvedVariant.value}`,
+  `u-button--${resolvedSize.value}`,
   {
     'is-loading': props.loading,
     'is-disabled': isDisabled.value,
@@ -178,12 +186,18 @@ const classes = computed(() => [
   },
 ]);
 
+const fallbackContent = computed(() => {
+  if (props.loading && props.loadingLabel) return props.loadingLabel;
+  return props.label || slotDefaults.value?.default?.();
+});
+
 const handleClick = (event: MouseEvent): void => {
   if (isDisabled.value) {
     event.preventDefault();
     event.stopPropagation();
     return;
   }
+  eventDefaults.value?.click?.(event);
   emit('click', event);
 };
 </script>
@@ -215,7 +229,7 @@ const handleClick = (event: MouseEvent): void => {
     <span v-if="$slots.icon || icon" class="u-button__icon">
       <slot name="icon"><component :is="icon" /></slot>
     </span>
-    <slot>{{ loading && loadingLabel ? loadingLabel : label }}</slot>
+    <slot>{{ fallbackContent }}</slot>
     <span v-if="$slots['icon-right'] || iconRight" class="u-button__icon">
       <slot name="icon-right"><component :is="iconRight" /></slot>
     </span>
