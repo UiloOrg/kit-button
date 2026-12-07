@@ -31,7 +31,7 @@ import { UButton } from '@uilo/kit-button';
 .example-column {
   display: grid;
   gap: var(--uilo-space-3);
-  max-width: 360px;
+  max-width: min(100%, var(--uilo-size-360));
 }
 
 .example-row {

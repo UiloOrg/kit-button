@@ -242,7 +242,7 @@ const handleClick = (event: MouseEvent): void => {
   align-items: center;
   justify-content: center;
   gap: var(--uilo-space-2);
-  border: 1px solid transparent;
+  border: var(--uilo-border-width-hairline) solid transparent;
   border-radius: var(--uilo-radius-md);
   font-family: var(--uilo-font-sans);
   font-size: var(--uilo-font-size-13);
@@ -420,9 +420,9 @@ const handleClick = (event: MouseEvent): void => {
 }
 
 .u-button__spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid currentcolor;
+  width: var(--uilo-size-14);
+  height: var(--uilo-size-14);
+  border: var(--uilo-border-width-strong) solid currentcolor;
   border-right-color: transparent;
   border-radius: var(--uilo-radius-full);
   animation: u-button-spin var(--uilo-duration-slow) linear infinite;
