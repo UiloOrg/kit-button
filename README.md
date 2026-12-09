@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UButton Button
 
 English | [简体中文](https://github.com/UiloOrg/kit-button/blob/main/README.zh-CN.md)
@@ -228,7 +235,7 @@ import { UButton } from '@uilo/kit-button';
 .example-column {
   display: grid;
   gap: var(--uilo-space-3);
-  max-width: min(100%, 360px);
+  max-width: min(100%, var(--uilo-size-360));
 }
 
 .example-row {

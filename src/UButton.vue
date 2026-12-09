@@ -258,11 +258,6 @@ const handleClick = (event: MouseEvent): void => {
     color var(--uilo-duration-fast) var(--uilo-ease-out);
 }
 
-.u-button:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
 .u-button:disabled,
 .u-button.is-disabled {
   cursor: not-allowed;
