@@ -36,6 +36,7 @@
     "docs:gen": "uilo-docs --root . --standalone && prettier --write README.md README.zh-CN.md",
     "test:e2e": "playwright test",
     "postinstall": "uilo-rules index --write",
+    "release": "uilo-release",
     "changelog": "pnpm changelog:en && pnpm changelog:zh",
     "changelog:en": "conventional-changelog -p conventionalcommits -r 0 -o CHANGELOG.md",
     "changelog:zh": "conventional-changelog -p conventionalcommits -r 0 -n changelog.zh-CN.config.mjs -o CHANGELOG.zh-CN.md"
@@ -47,6 +48,7 @@
     "@playwright/test": "^1.49.1",
     "@uilo/cli-config": "^0.1.1",
     "@uilo/cli-docs": "^0.3.1",
+    "@uilo/cli-publish": "^0.1.0",
     "@uilo/cli-rules": "^0.1.5",
     "@uilo/kit-icon": "^0.2.0",
     "@uilo/lint-config": "^0.1.5",
