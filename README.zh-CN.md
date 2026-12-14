@@ -16,7 +16,7 @@
 - 分类：基础
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-button](https://github.com/UiloOrg/kit-button)
-- 文档：[uilo.dev/zh-CN/components/button](https://uilo.dev/zh-CN/components/button)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/button](https://uiloorg.github.io/kit/zh-CN/components/button)
 
 ## 安装
 
