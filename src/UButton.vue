@@ -249,6 +249,7 @@ const handleClick = (event: MouseEvent): void => {
   font-weight: var(--uilo-font-weight-medium);
   line-height: var(--uilo-line-height-tight);
   white-space: nowrap;
+  min-width: var(--uilo-control-height-touch-min);
   min-height: var(--uilo-control-height-touch-min);
   cursor: pointer;
   user-select: none;
