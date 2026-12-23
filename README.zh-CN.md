@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-button/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 触发动作的基础控件，支持变体、尺寸、加载态与块级布局。
 
 - 分类：基础
