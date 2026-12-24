@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-button/blob/main/README.
 Base action control with variants, sizes, loading and block layout.
 
 - Category: Basic
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-button](https://github.com/UiloOrg/kit-button)
 - Documentation: [uiloorg.github.io/kit/components/button](https://uiloorg.github.io/kit/components/button)
 

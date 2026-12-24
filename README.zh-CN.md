@@ -12,7 +12,6 @@
 触发动作的基础控件，支持变体、尺寸、加载态与块级布局。
 
 - 分类：基础
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-button](https://github.com/UiloOrg/kit-button)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/button](https://uiloorg.github.io/kit/zh-CN/components/button)
 
