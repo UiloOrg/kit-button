@@ -35,7 +35,6 @@
     "test:watch": "vitest",
     "docs:gen": "uilo-press readme --root . && prettier --write README.md README.zh-CN.md",
     "test:e2e": "playwright test",
-    "release": "uilo-release",
     "changelog": "pnpm changelog:en && pnpm changelog:zh",
     "changelog:en": "conventional-changelog -p conventionalcommits -r 0 -o CHANGELOG.md",
     "changelog:zh": "conventional-changelog -p conventionalcommits -r 0 -n changelog.zh-CN.config.mjs -o CHANGELOG.zh-CN.md"
@@ -46,7 +45,6 @@
   "devDependencies": {
     "@playwright/test": "^1.49.1",
     "@uilo/cli-press": "^1.0.0",
-    "@uilo/cli-publish": "^0.1.2",
     "@uilo/kit-icon": "^1.0.0",
     "@uilo/test-utils": "^1.0.0",
     "@vitejs/plugin-vue": "^5.2.1",
