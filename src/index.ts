@@ -7,5 +7,3 @@ export type {
   Slots as ButtonSlots,
 } from './UButton.vue';
 export type { ButtonSize, ButtonVariant } from './UButton.vue';
-export { BUTTON_GROUP_KEY } from './group';
-export type { ButtonGroupContext } from './group';
