@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/button',
       category: { 'zh-CN': '基础', 'en-US': 'Basic' },
+      since: '1.0.1',
       readmeBanner: {
         light: '/brand/uilo-kit-lockup.svg',
         dark: '/brand/uilo-kit-lockup-dark.svg',
